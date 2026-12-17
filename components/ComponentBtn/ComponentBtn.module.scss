@@ -1,0 +1,55 @@
+.componentBtn  {
+    @include d-flex(center,center);
+    @include fz(16);
+    @include lh(24,16);
+    box-sizing: border-box;
+    gap: 20px;
+    padding: 13px 20px;
+    border-radius: 50px;
+    font-weight: 700;
+    color: var(--color-text-white);
+    background-color: var(--color-primary);
+    border: 1px solid var(--color-primary);
+    transition: all 0.3s ease-in-out;
+
+    path {
+        stroke: var(--color-text-white);
+        transition: stroke 0.3s ease-in-out;
+    }
+
+    @include media-down(md) {
+        // padding: 10px 15px;
+    }
+
+    &:hover {
+        background-color: var(--color-bg);
+        color: var(--color-primary);
+
+        svg {
+            animation: arrow-fly 0.5s ease;
+        }
+
+        path {
+            stroke: var(--color-primary);
+        }
+    }
+}
+
+@keyframes arrow-fly {
+    0% {
+        transform: translate(0, 0);
+        opacity: 1;
+    }
+    49% {
+        transform: translate(10px, -10px); // 往右上飛出
+        opacity: 0;
+    }
+    50% {
+        transform: translate(-10px, 10px); // 看不見時移到左下
+        opacity: 0;
+    }
+    100% {
+        transform: translate(0, 0);        // 淡入回原位
+        opacity: 1;
+    }
+}

@@ -1,0 +1,86 @@
+// 頭像面板：填滿父層 .portrait（定位、寬高、位移由 page.module.scss 控制）
+.panel {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  background: #eaf0fc;
+}
+
+.grid {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(#1f55de1c 1px, transparent 1px),
+    linear-gradient(90deg, #1f55de1c 1px, transparent 1px);
+  background-size: 40px 40px;
+  mask-image: linear-gradient(135deg, #000, transparent 75%);
+}
+
+.art {
+  position: absolute;
+  inset: 7% 3% 0;
+  pointer-events: none;
+  transform-origin: 50% 86%;
+  container-type: size;
+}
+
+// 正方形畫布，貼底置中；6 張影格尺寸一致，直接疊放
+.frames {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  width: min(100cqw, 100cqh);
+  aspect-ratio: 1;
+  transform: translateX(-50%);
+
+  // 非正面時隱藏正面影格
+  &:not([data-expression="front"]) .front {
+    visibility: hidden;
+  }
+}
+
+.expression {
+  position: absolute;
+  inset: 0;
+  visibility: hidden;
+
+  &[data-active="true"] {
+    visibility: visible;
+  }
+}
+
+.index,
+.cross {
+  position: absolute;
+  right: 15px;
+  color: var(--color-primary);
+}
+
+.index {
+  bottom: 13px;
+  padding: 5px 8px;
+  background: #fff;
+  font: 700 9px/1.4 Arial, sans-serif;
+  letter-spacing: 0.16em;
+}
+
+.cross {
+  top: 12px;
+  font-size: 24px;
+  font-weight: 300;
+}
+
+// 減少動態偏好：固定正面（JS 端也已處理，這裡是雙保險）
+@media (prefers-reduced-motion: reduce) {
+  .art {
+    transform: none !important;
+  }
+
+  .expression {
+    visibility: hidden !important;
+  }
+
+  .frames .front {
+    visibility: visible !important;
+  }
+}

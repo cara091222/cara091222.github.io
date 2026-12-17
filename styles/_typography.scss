@@ -1,0 +1,175 @@
+/*  ===== 整站文字設定 ===== */
+@use './shared' as *;
+
+body {
+    // 基礎字體 font-size , font-weight , letter-spacing: , line-height;
+    @include d-fontF;
+    @include fz(18);
+    @include ls(0, 18);
+    @include lh(27, 18);
+    font-style: normal;
+    font-weight: 400;
+    color: var(--color-text);
+
+    // 品牌色
+    --color-primary: #1F55DE;
+    
+    // 文字
+    --color-text: #333333;
+    --color-text-white: #ffffff;
+    --color-text-sec: #9CA3AF;
+
+    // 背景、框線
+    --color-bg: #eef3ff;
+    --color-line: #C5D2F4;
+}
+
+.zh-xl {
+    @include d-fontF;
+    @include fz(24);
+    @include ls(0, 24);
+    @include lh(32, 24);
+    font-style: normal;
+    font-weight: 400;
+    color: var(--color-text);
+}
+
+.zh-lg {
+    @include d-fontF;
+    @include fz(20);
+    @include ls(0, 20);
+    @include lh(28, 20);
+    font-style: normal;
+    font-weight: 400;
+    color: var(--color-text);
+}
+
+.zh-md {
+    @include d-fontF;
+    @include fz(18);
+    @include ls(0, 18);
+    @include lh(27, 18);
+    font-style: normal;
+    font-weight: 400;
+    color: var(--color-text);
+}
+
+.zh-sm {
+    @include d-fontF;
+    @include fz(16);
+    @include ls(0, 16);
+    @include lh(26, 16);
+    font-style: normal;
+    font-weight: 400;
+    color: var(--color-text);
+}
+
+.zh-xs {
+    @include d-fontF;
+    @include fz(14);
+    @include ls(0, 14);
+    @include lh(25, 14);
+    font-style: normal;
+    font-weight: 400;
+    color: var(--color-text);
+}
+
+.en-xl {
+    @include en-fontF;
+    @include fz(132);
+    @include ls(-11.88, 132);
+    @include lh(121, 132);
+    font-style: normal;
+    font-weight: 700;
+    color: var(--color-primary);
+}
+
+.en-lg {
+    @include en-fontF;
+    @include fz(62);
+    @include ls(-3.88, 62);
+    @include lh(80, 62);
+    font-style: normal;
+    font-weight: 700;
+    color: var(--color-primary);
+}
+
+.en-sm {
+    @include en-fontF;
+    @include fz(12);
+    @include ls(1.43, 12);
+    @include lh(14.35, 12);
+    font-style: normal;
+    font-weight: 700;
+    color: var(--color-primary);
+}
+
+/*  ===== 整站標題設定 ===== */
+.title-main-share {
+    @include d-fontF;
+    @include fz(32);
+    @include ls(2, 32);
+    font-size: 32px;
+    font-style: normal;
+    font-weight: 700;
+    line-height: normal;
+    color: var(--color-black);
+
+    @include media-down(jumbo) {
+        @include fz(30);
+    }
+
+    @include media-down(lg) {
+        @include fz(28);
+    }
+
+    @include media-down(xs) {
+        @include fz(24);
+    }
+
+    &.center {
+        text-align: center;
+    }
+}
+
+.title-medium-share {
+    @include d-fontF;
+    @include fz(24);
+    font-weight: 700;
+    @include ls(1, 24);
+    line-height: normal;
+    color: var(--color-grey);
+
+
+    @include media-down(lg) {
+        @include fz(22);
+    }
+
+    @include media-down(xs) {
+        @include fz(20);
+    }
+
+    &.center {
+        text-align: center
+    }
+
+}
+
+.title-small-share {
+    @include d-fontF;
+    @include fz(20);
+    @include ls(1, 20);
+    font-style: normal;
+    font-weight: 400;
+    line-height: 27px;
+    color: var(--color-grey);
+
+    @include media-down(sm) {
+        @include fz(18);
+    }
+
+    &.center {
+        text-align: center
+    }
+}
+

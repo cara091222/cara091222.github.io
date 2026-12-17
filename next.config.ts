@@ -1,20 +1,10 @@
 import type { NextConfig } from "next";
+import path from "node:path";
 
 const nextConfig: NextConfig = {
-  /* config options here */
-  experimental: {
-    agentFeedback: true,
-  },
-  cacheComponents: true,
-  partialPrefetching: true,
-  turbopack: {
-    rules: {
-      "*.css": {
-        loaders: ["@tailwindcss/turbopack"],
-        as: "*.css",
-      },
+    sassOptions: {
+        additionalData: `@use "${path.resolve(process.cwd(), "styles/_shared.scss")}" as *;`,
     },
-  },
 };
 
 export default nextConfig;

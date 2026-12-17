@@ -1,0 +1,1 @@
+export { ComponentDesc } from './ComponentDesc';

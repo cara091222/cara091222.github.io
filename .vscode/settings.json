@@ -1,0 +1,8 @@
+
+{
+  "reactComponentGenerator.language": "ts",
+  "reactComponentGenerator.stylesLanguage": "module.scss",
+  "reactComponentGenerator.createStoriesFile": false,
+  "reactComponentGenerator.useIndexFile": true,
+  "reactComponentGenerator.importReact": false
+}

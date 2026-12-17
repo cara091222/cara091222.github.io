@@ -1,0 +1,192 @@
+.heroSection {
+    position: relative;
+    margin-bottom: 20px;
+
+    .heroSectionWrap {
+        padding-top: 30px;
+        @include d-flex(flex-start, center);
+
+        // 文字區塊
+        .content {
+            position: relative;
+            z-index: 2;
+            @include d-flex(flex-start, left, column);
+
+            .title {
+                color: var(--color-primary);
+                @include en-fontF;
+                font-size: clamp(96px, 16vw, 236px); // 最小 96px,最大 236px
+                letter-spacing: -0.095em; // 跟著字級等比縮放
+                line-height: 0.74; // 無單位,同樣等比
+                font-weight: 700;
+                padding-top: 16px;
+            }
+
+            .subtitle {
+                max-width: 288px;
+                width: 100%;
+                padding: 30px 0 19px 0;
+
+                @include media-down(lg) {
+                    max-width: 100%;
+                    font-size: 14px;
+                }
+
+                @include media-down(sm) {
+                    padding: 20px 0 10px 0;
+                }
+            }
+
+            .heroBtn {
+                max-width: 142px;
+
+            }
+        }
+        
+        // 人像
+        .portrait {
+            position: relative;
+            width: 100%;
+            max-width: 763px;
+            aspect-ratio: 4.32 / 4;
+            left: -18%;
+            overflow: hidden;
+
+            @include media-down (xl) {
+                left: -10%;
+            }
+        }
+
+        // 最新案例
+        .case {
+            position: absolute;
+            max-width: 390px;
+            width: 100%;
+            bottom: 65px;
+            right: 0;
+            padding: 10px;
+            background-color: var(--color-text-white);
+            border: 1px solid var(--color-line);
+            transition:
+                transform 0.4s cubic-bezier(0.22, 1, 0.36, 1),
+                box-shadow 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+
+            @include media-down(xx) {
+                width: 40%;
+            }
+
+            @include media-down(xl) {
+                width: 30%;
+                bottom: 40px;
+                right: -10px;
+            }
+
+            @include media-down(md) {
+                position: static; // 回到一般流排
+                order: 3; // 排在 content 和 portrait 後面
+                flex: 0 0 100%; // 獨佔一整列
+                max-width: 100%;
+                width: 100%;
+                margin-top: 25px;
+            }
+
+            @include media-down (sm) {
+                margin-top: 0px;
+            }
+
+            &:hover {
+                transform: translate(-20px, -20px);
+                box-shadow: 7px 7px 1px 0 rgba(197, 210, 244, 0.50);
+                border: 1px solid var(--color-primary);
+            }
+
+            .caseDesc {
+                margin-top: 0;
+                border: none;
+                padding: 0;
+            }
+
+            .caseImg {
+                position: relative; // fill 必須有
+                max-width: 368px;
+                width: 100%;
+                aspect-ratio: 7 / 4;
+                margin: 8px 0;
+                
+                @include media-down (md) {
+                    margin: 8px auto;
+                }
+            }
+
+            .caseTitle {
+                color: var(--color-primary);
+                @include d-fontF;
+                @include fz(14);
+                @include lh(16.5, 14);
+                font-weight: 700;
+                @include d-flex(space-between, center);
+                gap: 10px;
+            }
+        }
+
+        // Responsive 
+        @include media-down (md) {
+            flex-wrap: wrap;
+
+            .content {
+                flex: 1 1 40%;
+            }
+
+            .portrait {
+                flex: 1 1 60%;
+                left: 0 ;
+            }
+        }
+
+        @include media-down (sm) {
+            padding-top: 15px;
+            gap: 15px;
+        }
+    }
+}
+
+.scrollBar {
+    @include d-flex(space-between, center);
+    padding: 15px 16px;
+    background-color: var(--color-primary);
+    :global(.en-sm) {
+        color: var(--color-text-white);
+
+        @include media-down (xs) {
+            font-size: 10px;
+        }
+    }
+
+    .center {
+        @include d-flex(center, center);
+        gap: 15px;
+
+        @include media-down (xs) {
+            gap: 5px;
+        }
+    }
+    
+    svg {
+            animation: arrow-down 1.5s ease-in-out infinite;
+        }
+}
+
+@keyframes arrow-down {
+    0% {
+        transform: translateY(-10px);
+        opacity: 0;
+    }
+    50% {
+        transform: translateY(0);
+        opacity: 1;
+    }
+    100% {
+        transform: translateY(10px);
+        opacity: 0;
+    }
+}

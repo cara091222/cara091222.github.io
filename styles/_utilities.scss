@@ -1,0 +1,112 @@
+/*  ===== 整站container設定 ===== */
+@use './shared' as *;
+
+.container-share {
+    position: relative;
+    width: auto;
+    max-width: 1540px;
+    height: 100%;
+    margin: 0 auto;
+    padding: 0px 50px;
+
+    @include media-down(xl){
+        padding: 0px 30px;
+    }
+
+    @include media-down(sm){
+        padding: 0px 20px;
+    }
+}
+
+/*  ===== 共用padding設定 ===== */
+.padding-share {
+    padding: 120px 0 ;
+
+    @include media-down(lg) {
+        padding: 80px 0 ;
+    }
+
+    @include media-down(sm) {
+        padding: 50px 0 ;
+    }
+}
+
+.padding-small-share {
+    padding: 100px;
+
+    @include media-down(lg) {
+        padding: 60px;
+    }
+
+    @include media-down(sm) {
+        padding: 40px;
+    }
+}
+
+
+
+.padding-bottom-share {
+    padding-bottom: 120px;
+
+    @include media-down(lg) {
+        padding-bottom: 80px;
+    }
+
+    // @include media-down(sm) {
+    //     padding-bottom: 50px;
+    // }
+}
+
+/*  ===== 共用btn設定 ===== */
+.btn-share {
+    @include d-flex(center,center);
+    gap: 20px;
+    padding: 13px 20px;
+    border-radius: 50px;
+    font-weight: 700;
+    color: var(--color-text-white);
+    background-color: var(--color-primary);
+    border: 1px solid var(--color-primary);
+    transition: all 0.3s ease-in-out;
+
+    path {
+        stroke: var(--color-text-white);
+        transition: stroke 0.3s ease-in-out;
+    }
+
+    @include media-down(md) {
+        font-size: 16px;
+    }
+
+    &:hover {
+        background-color: var(--color-bg);
+        color: var(--color-primary);
+
+        svg {
+            animation: arrow-fly 0.5s ease;
+        }
+
+        path {
+            stroke: var(--color-primary);
+        }
+    }
+}
+
+@keyframes arrow-fly {
+    0% {
+        transform: translate(0, 0);
+        opacity: 1;
+    }
+    49% {
+        transform: translate(10px, -10px); // 往右上飛出
+        opacity: 0;
+    }
+    50% {
+        transform: translate(-10px, 10px); // 看不見時移到左下
+        opacity: 0;
+    }
+    100% {
+        transform: translate(0, 0);        // 淡入回原位
+        opacity: 1;
+    }
+}

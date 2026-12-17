@@ -1,0 +1,270 @@
+.header {
+    position: relative;
+    z-index: 100; // 展開的選單才不會被頁面內容蓋住
+    height: 92px;
+    width: 100%;
+
+    :global(.container-share) {
+        @include d-flex(space-between, center);
+    }
+
+    @include media-down(sm) {
+        height: 80px;
+    }
+
+    nav {
+        width: 100%;
+        @include d-flex(space-between, center);
+
+        .logo {
+            position: relative;
+            @include en-fontF;
+            @include fz(24);
+            @include ls(-1, 24);
+            @include lh(24, 24);
+            font-style: normal;
+            font-weight: 700;
+            color: var(--color-primary);
+
+            &::after {
+                content: '';
+                position: absolute;
+                top: 2px;
+                right: -4px;
+                width: 3px;
+                height: 3px;
+                border-radius: 100%;
+                background-color: var(--color-primary);
+            }
+        }
+
+        // 漢堡按鈕（桌機隱藏）
+        .burger {
+            display: none;
+            position: relative;
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            border: 1px solid var(--color-primary);
+            color: var(--color-primary);
+
+            span {
+                position: absolute;
+                top: 50%;
+                left: 50%;
+                width: 18px;
+                height: 2px;
+                margin: -1px 0 0 -9px;
+                border-radius: 2px;
+                background-color: currentColor;
+                transition: transform 0.3s ease, opacity 0.2s ease;
+
+                &:nth-child(1) {
+                    transform: translateY(-6px);
+                }
+
+                &:nth-child(3) {
+                    transform: translateY(6px);
+                }
+            }
+
+            // 點擊後變成 ✕
+            &.open {
+                span:nth-child(1) {
+                    transform: rotate(45deg);
+                }
+
+                span:nth-child(2) {
+                    opacity: 0;
+                }
+
+                span:nth-child(3) {
+                    transform: rotate(-45deg);
+                }
+            }
+
+            @include media-down(sm) {
+                display: block;
+            }
+        }
+
+        // 桌機：不影響排版；手機：變成展開的面板
+        .menu {
+            display: contents;
+
+            @include media-down(sm) {
+                display: flex;
+                flex-direction: column;
+                gap: 24px;
+                position: fixed;
+                top: 80px; // 等於 header 高度
+                left: 0;
+                right: 0;
+                bottom: 0;
+                padding: 24px 20px;
+                overflow-y: auto;
+                background-color: var(--color-bg);
+                opacity: 0;
+                visibility: hidden;
+                transform: translateY(-8px);
+                transition: all 0.3s ease;
+
+                &.open {
+                    opacity: 1;
+                    visibility: visible;
+                    transform: translateY(0);
+                }
+
+                :global(.btn-share) {
+                    width: 100%;
+                }
+            }
+        }
+
+        .navList {
+            --item-w: 90px; // 每個選項的寬度，膠囊位移會用到
+            @include d-flex(flex-start, center);
+            position: relative;
+            padding: 5px;
+            border-radius: 50px;
+            border: 1px solid var(--color-line);
+
+            // 滑動的底色
+            &::before {
+                content: '';
+                position: absolute;
+                top: 5px;
+                bottom: 5px;
+                left: 5px;
+                width: var(--item-w);
+                border-radius: 50px;
+                background-color: var(--color-bg);
+                transform: translateX(calc(var(--index) * 100%));
+                transition:
+                    transform 0.4s cubic-bezier(0.4, 0, 0.2, 1),
+                    opacity 0.3s ease;
+            }
+
+            // 不在任何選項上（例如 /contact）時，隱藏底色
+            &.noActive::before {
+                opacity: 0;
+            }
+
+            // 手機版：直向排列，不用滑動底色
+            @include media-down(sm) {
+                flex-direction: column;
+                align-items: stretch;
+                padding: 0;
+                border: none;
+                border-radius: 0;
+
+                &::before {
+                    display: none;
+                }
+            }
+
+            .navItem {
+                position: relative;
+                z-index: 1; // 文字要在底色上面
+                width: var(--item-w);
+                font-weight: 700;
+                color: var(--color-primary);
+                text-align: center;
+
+                > a {
+                    display: block;
+                    padding: 8px 0;
+                    color: inherit;
+                    text-decoration: none;
+                }
+
+                @include media-down(md) {
+                    font-size: 16px;
+                }
+
+                // 子選單
+                .subMenu {
+                    position: absolute;
+                    top: 100%;
+                    left: 50%;
+                    z-index: 10;
+                    min-width: 140px;
+                    padding: 8px;
+                    border-radius: 20px;
+                    border: 1px solid var(--color-line);
+                    background-color: var(--color-text-white);
+                    list-style: none;
+                    opacity: 0;
+                    visibility: hidden;
+                    transform: translate(-50%, 8px);
+                    transition: all 0.3s ease;
+
+                    // 補上選單和子選單之間的空隙，游標移過去才不會斷掉
+                    &::before {
+                        content: '';
+                        position: absolute;
+                        top: -12px;
+                        left: 0;
+                        right: 0;
+                        height: 12px;
+                    }
+
+                    a {
+                        display: block;
+                        padding: 8px 16px;
+                        border-radius: 12px;
+                        color: var(--color-text);
+                        white-space: nowrap;
+                        text-decoration: none;
+                        transition: background-color 0.3s ease;
+
+                        &:hover {
+                            background-color: var(--color-bg);
+                            color: var(--color-primary);
+                        }
+                    }
+                }
+
+                &:hover .subMenu,
+                &:focus-within .subMenu {
+                    opacity: 1;
+                    visibility: visible;
+                    transform: translate(-50%, 12px);
+                }
+
+                // 手機版覆蓋（要放在最後，才蓋得過上面的桌機設定）
+                @include media-down(sm) {
+                    width: 100%;
+                    text-align: left;
+
+                    > a {
+                        padding: 10px;
+                        border-radius: 16px;
+                    }
+
+                    &.active > a {
+                        background-color: var(--color-bg-sub);
+                    }
+
+                    // 子選單直接展開、縮排顯示
+                    .subMenu,
+                    &:hover .subMenu,
+                    &:focus-within .subMenu {
+                        position: static;
+                        min-width: 0;
+                        padding: 0 0 0 16px;
+                        border: none;
+                        background: transparent;
+                        opacity: 1;
+                        visibility: visible;
+                        transform: none;
+
+                        &::before {
+                            display: none;
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
