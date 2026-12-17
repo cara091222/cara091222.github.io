@@ -7,7 +7,7 @@ import styles from "./Portrait.module.scss";
 /**
  * 頭像視線互動：
  * - 游標在感應區（最近的 [data-portrait-zone]，沒有則整個視窗）內移動時，頭像看向游標方向
- * - 桌機（hover + 精準指標）會定時眨眼
+ * - 所有裝置都會定時眨眼（手機只有眨眼，視線固定正面）
  * - 游標離開感應區後視線回正
  * - 使用者開啟「減少動態效果」時，固定顯示正面
  */
@@ -89,9 +89,9 @@ export default function Portrait() {
     };
   }, [reducedMotion]);
 
-  // 定時眨眼（僅桌機）
+  // 定時眨眼（所有裝置；使用者開啟「減少動態效果」時除外）
   useEffect(() => {
-    if (reducedMotion || !window.matchMedia("(hover: hover) and (pointer: fine)").matches) return;
+    if (reducedMotion) return;
     let timer: ReturnType<typeof setTimeout>;
     function scheduleBlink() {
       timer = setTimeout(() => {

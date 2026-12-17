@@ -42,7 +42,7 @@
 
             }
         }
-        
+
         // 人像
         .portrait {
             position: relative;
@@ -71,6 +71,40 @@
                 transform 0.4s cubic-bezier(0.22, 1, 0.36, 1),
                 box-shadow 0.4s cubic-bezier(0.22, 1, 0.36, 1);
 
+            &:hover {
+                transform: translate(-20px, -20px);
+                box-shadow: 7px 7px 1px 0 rgba(197, 210, 244, 0.50);
+                border: 1px solid var(--color-primary);
+            }
+
+            .caseDesc {
+                margin-top: 0;
+                border: none;
+                padding: 0;
+            }
+
+            .caseImg {
+                position: relative; // fill 必須有
+                max-width: 368px;
+                width: 100%;
+                aspect-ratio: 7 / 4;
+                margin: 8px 0;
+
+                @include media-down (md) {
+                    margin: 8px auto;
+                }
+            }
+
+            .caseTitle {
+                color: var(--color-primary);
+                @include d-fontF;
+                @include fz(14);
+                @include lh(16.5, 14);
+                font-weight: 700;
+                @include d-flex(space-between, center);
+                gap: 10px;
+            }
+
             @include media-down(xx) {
                 width: 40%;
             }
@@ -92,40 +126,11 @@
 
             @include media-down (sm) {
                 margin-top: 0px;
-            }
 
-            &:hover {
-                transform: translate(-20px, -20px);
-                box-shadow: 7px 7px 1px 0 rgba(197, 210, 244, 0.50);
-                border: 1px solid var(--color-primary);
-            }
-
-            .caseDesc {
-                margin-top: 0;
-                border: none;
-                padding: 0;
-            }
-
-            .caseImg {
-                position: relative; // fill 必須有
-                max-width: 368px;
-                width: 100%;
-                aspect-ratio: 7 / 4;
-                margin: 8px 0;
-                
-                @include media-down (md) {
-                    margin: 8px auto;
+                &:hover {
+                    box-shadow: none;
                 }
-            }
 
-            .caseTitle {
-                color: var(--color-primary);
-                @include d-fontF;
-                @include fz(14);
-                @include lh(16.5, 14);
-                font-weight: 700;
-                @include d-flex(space-between, center);
-                gap: 10px;
             }
         }
 
@@ -139,7 +144,7 @@
 
             .portrait {
                 flex: 1 1 60%;
-                left: 0 ;
+                left: 0;
             }
         }
 
@@ -154,6 +159,7 @@
     @include d-flex(space-between, center);
     padding: 15px 16px;
     background-color: var(--color-primary);
+
     :global(.en-sm) {
         color: var(--color-text-white);
 
@@ -170,10 +176,10 @@
             gap: 5px;
         }
     }
-    
+
     svg {
-            animation: arrow-down 1.5s ease-in-out infinite;
-        }
+        animation: arrow-down 1.5s ease-in-out infinite;
+    }
 }
 
 @keyframes arrow-down {
@@ -181,10 +187,12 @@
         transform: translateY(-10px);
         opacity: 0;
     }
+
     50% {
         transform: translateY(0);
         opacity: 1;
     }
+
     100% {
         transform: translateY(10px);
         opacity: 0;
