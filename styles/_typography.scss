@@ -32,6 +32,10 @@ body {
     font-style: normal;
     font-weight: 400;
     color: var(--color-text);
+
+    @include media-down (sm) {
+        @include fz(22);
+    }
 }
 
 .zh-lg {
@@ -78,20 +82,36 @@ body {
     @include en-fontF;
     @include fz(132);
     @include ls(-11.88, 132);
-    @include lh(121, 132);
+    @include lh(107, 132);
     font-style: normal;
     font-weight: 700;
     color: var(--color-primary);
+
+    @include media-down (xx) {
+        @include fz(98);
+    }
+
+    @include media-down (sm) {
+        @include fz(72);
+    }
 }
 
 .en-lg {
     @include en-fontF;
     @include fz(62);
     @include ls(-3.88, 62);
-    @include lh(80, 62);
+    @include lh(72, 62);
     font-style: normal;
     font-weight: 700;
     color: var(--color-primary);
+
+    @include media-down (xx) {
+        @include fz(48);
+    }
+
+    @include media-down (lg) {
+        @include fz(36);
+    }
 }
 
 .en-sm {

@@ -1,6 +1,11 @@
 import type { Metadata } from "next";
 import styles from "./page.module.scss";
-import { ComponentDesc, ComponentBtn, Portrait } from "@/components";
+import {
+  ComponentDesc,
+  ComponentBtn,
+  Portrait,
+  WorkSection,
+} from "@/components";
 import Image from "next/image";
 
 export const metadata: Metadata = {
@@ -28,12 +33,6 @@ export default function HomePage() {
               />
             </div>
             <div className={styles.portrait}>
-              {/* <Image
-                src="/images/home/front.png"
-                alt="林佳慧的照片"
-                fill
-                priority
-              /> */}
               <Portrait />
             </div>
             <a href="" className={styles.case}>
@@ -91,6 +90,7 @@ export default function HomePage() {
           </p>
           <p className={`en-sm ${styles.right}`}>DESIGN IN DETAIL</p>
         </div>
+        <WorkSection />
       </div>
     </main>
   );

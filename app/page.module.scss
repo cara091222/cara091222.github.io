@@ -39,7 +39,6 @@
 
             .heroBtn {
                 max-width: 142px;
-
             }
         }
 
@@ -52,7 +51,7 @@
             left: -18%;
             overflow: hidden;
 
-            @include media-down (xl) {
+            @include media-down(xl) {
                 left: -10%;
             }
         }
@@ -73,7 +72,7 @@
 
             &:hover {
                 transform: translate(-20px, -20px);
-                box-shadow: 7px 7px 1px 0 rgba(197, 210, 244, 0.50);
+                box-shadow: 7px 7px 1px 0 rgba(197, 210, 244, 0.5);
                 border: 1px solid var(--color-primary);
             }
 
@@ -90,7 +89,7 @@
                 aspect-ratio: 7 / 4;
                 margin: 8px 0;
 
-                @include media-down (md) {
+                @include media-down(md) {
                     margin: 8px auto;
                 }
             }
@@ -124,18 +123,18 @@
                 margin-top: 25px;
             }
 
-            @include media-down (sm) {
+            @include media-down(sm) {
                 margin-top: 0px;
 
                 &:hover {
                     box-shadow: none;
+                    transform: translate(0, 0);
                 }
-
             }
         }
 
-        // Responsive 
-        @include media-down (md) {
+        // Responsive
+        @include media-down(md) {
             flex-wrap: wrap;
 
             .content {
@@ -148,7 +147,7 @@
             }
         }
 
-        @include media-down (sm) {
+        @include media-down(sm) {
             padding-top: 15px;
             gap: 15px;
         }
@@ -163,7 +162,7 @@
     :global(.en-sm) {
         color: var(--color-text-white);
 
-        @include media-down (xs) {
+        @include media-down(xs) {
             font-size: 10px;
         }
     }
@@ -172,7 +171,7 @@
         @include d-flex(center, center);
         gap: 15px;
 
-        @include media-down (xs) {
+        @include media-down(xs) {
             gap: 5px;
         }
     }

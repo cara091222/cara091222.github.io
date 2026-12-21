@@ -1,0 +1,15 @@
+.componentTitle {
+    padding: 25px 0 50px 0;
+
+    @include media-down (xx) {
+        padding: 20px 0 40px 0;
+    }
+
+    @include media-down (md) {
+        padding: 15px 0 30px 0;
+    }
+
+    @include media-down (sm) {
+        padding: 10px 0 20px 0;
+    }
+}
