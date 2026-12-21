@@ -12,19 +12,19 @@ const WORKS = [
     title: "Web Design",
     subtitle: "前端互動與響應式介面",
     image: "/images/home/web.webp",
-    href: "/works/graphic-design" 
+    href: "/works/graphic-design"
   },
   {
     title: "Graphic Design",
     subtitle: "品牌視覺與平面素材設計",
     image: "/images/home/graphic.webm",
-    href: "/works/web-design" 
+    href: "/works/web-design"
   },
   {
     title: "UI / UX",
     subtitle: "使用者介面與體驗設計",
     image: "/images/home/uiux.webp",
-    href: "/works/ui-ux" 
+    href: "/works/ui-ux"
   },
 ];
 
@@ -39,7 +39,7 @@ function SlideVideo({ src, active }: { src: string; active: boolean }) {
 
     video.currentTime = 0;
     // 等舊圖淡出（0.35 秒）再開始播
-    const timer = setTimeout(() => video.play().catch(() => {}), 350);
+    const timer = setTimeout(() => video.play().catch(() => { }), 350);
 
     return () => {
       clearTimeout(timer);
@@ -72,11 +72,14 @@ export function WorkSection() {
 
   return (
     <div className={styles.workSection}>
-      <ComponentDesc left="THE PORTFOLIO" right="(01—03)" />
-      <ComponentTitle title="Selected work." subtitle="精選作品" />
-
+      <div className="animation__el fadeUp">
+        <ComponentDesc left="THE PORTFOLIO" right="(01—03)" />
+      </div>
+      <div className="animation__el fadeUp delay__350">
+        <ComponentTitle title="Selected work." subtitle="精選作品" />
+      </div>
       <div className={styles.workWrap}>
-        <div className={styles.workTab}>
+        <div className={`${styles.workTab} animation__el fadeLeft delay__750 `}>
           {WORKS.map((work, i) => (
             <div
               key={work.title}
@@ -169,8 +172,7 @@ export function WorkSection() {
             </div>
           </div>
         </div>
-
-        <div className={styles.workPreview}>
+        <div className={`${styles.workPreview} animation__el fadeRight delay__750`}>
           {WORKS.map((work, i) => (
             <div
               key={work.title}

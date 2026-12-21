@@ -19,7 +19,7 @@ export default function HomePage() {
         <ComponentDesc left="about me" right="VOL. 02" />
         <div className={styles.heroSection}>
           <div className={styles.heroSectionWrap}>
-            <div className={styles.content}>
+            <div className={`${styles.content} animation__el fadeLeft delay__750`}>
               <p className={`en-sm ${styles.desc}`}>DESIGNER × DEVELOPER </p>
               <h2 className={styles.title}>Cara Lin.</h2>
               <h3 className={`zh-md ${styles.subtitle}`}>
@@ -35,38 +35,40 @@ export default function HomePage() {
             <div className={styles.portrait}>
               <Portrait />
             </div>
-            <a href="" className={styles.case}>
-              <ComponentDesc
-                left="FEATURED CASE"
-                right="01"
-                className={styles.caseDesc}
-              />
-              <div className={styles.caseImg}>
-                <Image
-                  src="/images/home/cover.png"
-                  alt="林佳慧的照片"
-                  fill
-                  priority
+            <div className={`${styles.caseWrap} animation__el fadeRight delay__350`}>
+              <a href="" className={styles.case}>
+                <ComponentDesc
+                  left="FEATURED CASE"
+                  right="01"
+                  className={styles.caseDesc}
                 />
-              </div>
-              <div className={styles.caseTitle}>
-                國泰人壽新住民金融網頁
-                <svg
-                  xmlns="http://www.w3.org/2000/svg"
-                  width="11"
-                  height="11"
-                  viewBox="0 0 11 11"
-                  fill="none"
-                >
-                  <path
-                    d="M0.5 10.5L10.5 0.5M3 0.5H10.5V8"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    stroke="#1F55DE"
+                <div className={styles.caseImg}>
+                  <Image
+                    src="/images/home/cover.png"
+                    alt="林佳慧的照片"
+                    fill
+                    priority
                   />
-                </svg>
-              </div>
-            </a>
+                </div>
+                <div className={styles.caseTitle}>
+                  國泰人壽新住民金融網頁
+                  <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    width="11"
+                    height="11"
+                    viewBox="0 0 11 11"
+                    fill="none"
+                  >
+                    <path
+                      d="M0.5 10.5L10.5 0.5M3 0.5H10.5V8"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                      stroke="#1F55DE"
+                    />
+                  </svg>
+                </div>
+              </a>
+            </div>
           </div>
         </div>
         <div className={styles.scrollBar}>

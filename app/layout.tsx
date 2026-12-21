@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import { notoSansTC } from "@/styles/fonts";
 import "@/styles/main.scss";
 import { Header } from "@/components";
+import ScrollAnimation from "@/components/ScrollAnimation";
+import Loader from "@/components/Loader";
 
 export const metadata: Metadata = {
   title: "Portfolio",
@@ -14,6 +16,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       <body>
         <Header />
         {children}
+        <Loader />
       </body>
     </html>
   );

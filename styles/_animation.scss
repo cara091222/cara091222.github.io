@@ -1,0 +1,185 @@
+/*  ===== 整站動態設定 ===== */
+@use './shared' as *;
+
+.animation__el{
+    transition: all 0.6s ease-in-out;
+
+    &.delay {
+        opacity: 0;
+    }
+
+    &.slow{
+        transition: all 1.2s ease-in-out;
+    }
+
+    &.fadeUp{
+        transform: translateY(50px);
+        opacity: 0;
+
+        &.in{
+            transform: translateY(0);
+            opacity: 1;
+        }
+
+        &.delay__350{
+            transition-delay: .35s;
+        }
+
+        &.delay__750{
+            transition-delay: .75s;
+        }
+
+        &.delay__1000{
+            transition-delay: 1s;
+        }
+
+        &.delay__1500{
+            transition-delay: 1.2s;
+        }
+    }
+
+    &.fadeUp2 {
+        transform: translate(50px,150px);
+        opacity: 0;
+
+        &.in{
+            transform: translate(0);
+            opacity: 1;
+        }
+    }
+
+    &.fadeIn{
+        opacity: 0;
+
+        &.in{
+            opacity: 1;
+        }
+    }
+
+    &.fadeRight{
+        transform: translateX(60px);
+        opacity: 0;
+
+        &.in{
+            transform: translateX(0);
+            opacity: 1;
+        }
+
+        &.delay__350{
+            transition-delay: .35s;
+        }
+
+        &.delay__750{
+            transition-delay: .75s;
+        }
+
+        &.delay__1000{
+            transition-delay: 1s;
+        }
+    }
+
+    &.fadeLeft{
+        transform: translateX(-60px);
+        opacity: 0;
+
+        &.in{
+            transform: translateX(0);
+            opacity: 1;
+        }
+
+        &.delay__350{
+            transition-delay: .35s;
+        }
+
+        &.delay__750{
+            transition-delay: .75s;
+        }
+
+        &.delay__1000{
+            transition-delay: 1s;
+        }
+    }
+
+    &.fadeLeftLarge{
+        transform: translateX(-100%);
+        opacity: 0;
+
+        &.in{
+            transform: translateX(0);
+            opacity: 1;
+        }
+    }
+
+    &.zoomIn{
+        transform: translate(0%,250%) scale(3);
+        opacity: 0;
+        transition-delay: .5s;
+
+        &.in{
+            transform: translate(0%,0%) scale(1);
+            opacity: 1;
+        }
+
+        &.delay{
+            transition-delay: 1.2s;
+        }
+    }
+
+    &.zoomOut {
+        transform: scale3d(0.3, 0.3, 0.3) translateZ(-500px);
+        opacity: 0;
+        transition: transform 0.5s ease-out, opacity 0.5s ease-out;
+        transition-delay: 0.5s;
+    
+        &.in {
+            transform: scale3d(1, 1, 1) translateZ(0);
+            opacity: 1;
+        }
+    
+        &.delay {
+            transition-delay: 2s;
+        }
+    }
+    
+    
+    .fadeRightMedium{
+        transition: all 1s ease;
+        transform: translateX(100%);
+        opacity: 0;
+
+        &.delay__750{
+            transition-delay: .75s;
+        }
+
+        &.delay__1500{
+            transition-delay: 1.5s;
+        }
+
+        &.delay__2250{
+            transition-delay: 2.25s;
+        }
+    
+        &.delay__3000{
+            transition-delay: 3s;
+        }
+    
+        &.delay__3750{
+            transition-delay: 3.75s;
+        }
+    
+        &.delay__4500{
+            transition-delay: 4.5s;
+        }
+    
+        &.delay__5250{
+            transition-delay: 5.25s;
+        }
+    }
+
+    &.in{
+        .fadeRightMedium{
+            transform: translateX(0);
+            opacity: 1;
+        }
+    }
+}

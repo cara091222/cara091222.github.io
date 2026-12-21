@@ -57,12 +57,39 @@
         }
 
         // 最新案例
-        .case {
+        .caseWrap {
             position: absolute;
             max-width: 390px;
             width: 100%;
             bottom: 65px;
             right: 0;
+
+            @include media-down(xx) {
+                width: 40%;
+            }
+
+            @include media-down(xl) {
+                width: 30%;
+                bottom: 40px;
+                right: -10px;
+            }
+
+            @include media-down(md) {
+                position: static; // 回到一般流排
+                order: 3; // 排在 content 和 portrait 後面
+                flex: 0 0 100%; // 獨佔一整列
+                max-width: 100%;
+                width: 100%;
+                margin-top: 25px;
+            }
+
+            @include media-down(sm) {
+                margin-top: 0;
+            }
+        }
+
+        .case {
+            display: block;
             padding: 10px;
             background-color: var(--color-text-white);
             border: 1px solid var(--color-line);
@@ -104,28 +131,7 @@
                 gap: 10px;
             }
 
-            @include media-down(xx) {
-                width: 40%;
-            }
-
-            @include media-down(xl) {
-                width: 30%;
-                bottom: 40px;
-                right: -10px;
-            }
-
-            @include media-down(md) {
-                position: static; // 回到一般流排
-                order: 3; // 排在 content 和 portrait 後面
-                flex: 0 0 100%; // 獨佔一整列
-                max-width: 100%;
-                width: 100%;
-                margin-top: 25px;
-            }
-
             @include media-down(sm) {
-                margin-top: 0px;
-
                 &:hover {
                     box-shadow: none;
                     transform: translate(0, 0);
